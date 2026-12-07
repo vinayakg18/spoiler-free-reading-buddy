@@ -1,22 +1,27 @@
 # Spoiler-Free Reading Buddy
 
-Ask questions about a novel and get answers built **only from the chapters you've finished**.
+Ask questions about a book you're reading and only get answers from the chapters you've already finished.
 
-You're on chapter 8 of *The Hound of the Baskervilles* and you've lost track of who's who on the moor. Searching the web would spoil the ending. Here, you set "I've finished chapter 8" and ask:
+Looking up a character halfway through a mystery usually spoils the ending. This app keeps a graph of the story where every relationship remembers the chapter that reveals it, so it can answer "who is this again?" without giving anything away.
 
-- **Who is Beryl?** Stapleton's sister. She lives with him at Merripit House, knew Sir Charles well, and Sir Henry is falling for her. Each fact comes with the line from the book that reveals it.
-- **Is Stapleton related to Sir Henry?** "Not known yet as of chapter 8. Keep reading."
+Built for the Relate by Neo4j hackathon (Dec 2026).
 
-Move the slider to chapter 12 and "Stapleton's sister" is crossed out, because that chapter reveals she is his wife. Finish chapter 15 and ask again: now you get the full family chain from Sir Henry to Stapleton.
+Demo video: TODO
 
-> Demo video: _TODO_
+## Example
+
+You've finished chapter 8 of *The Hound of the Baskervilles*.
+
+- Who is Beryl? Stapleton's sister. She lives with him at Merripit House, knew Sir Charles, and Sir Henry is falling for her. Each fact shows the line from the book it came from.
+- Is Stapleton related to Sir Henry? Not known yet. Keep reading.
+
+Move to chapter 12 and "Stapleton's sister" gets crossed out, because that's the chapter where you find out she's actually his wife. Finish chapter 15 and the family link between Sir Henry and Stapleton shows up.
 
 ## How it works
 
-Every relationship in the graph records **the section where the book reveals it**. When the book later proves it false, the relationship also records **the section that disproves it**. A question only follows relationships that are live at the reader's section:
+Each story relationship has a `revealed_in` chapter, and a `retracted_in` chapter if the book later shows it was false. Every query only follows relationships that are true at the reader's chapter:
 
 ```cypher
-// "How are Sir Henry and Stapleton related?" for a reader who has finished chapter $ch
 MATCH (x:Entity {book: $book, id: 'henry-baskerville'}), (y:Entity {book: $book, id: 'stapleton'})
 WHERE x.first_seen <= $ch AND y.first_seen <= $ch
 MATCH p = shortestPath((x)-[:CHILD_OF|SIBLING_OF|MARRIED_TO|RELATIVE_OF*..6]-(y))
@@ -25,17 +30,74 @@ WHERE all(r IN relationships(p)
 RETURN p
 ```
 
-Even names are spoiler-checked: the character picker only lists people the reader has already met.
+Names are filtered too, so the character list only shows people you've already met.
 
-Every answer in the app has a **"Show the Cypher"** link that shows the exact query Relate ran, with its parameters.
+Every answer in the web page has a "Show the Cypher" link with the query that produced it.
 
-### Ask an AI assistant, spoiler-free (MCP)
+## Graph model
 
-`buddy/mcp_server.py` is an MCP server, so Claude Desktop or any MCP client can be your book-club partner. Its tools are `list_books`, `where_am_i`, `people_met`, `who_is`, `how_connected` and `chapter_recap`.
+Nodes:
 
-**The assistant never chooses the chapter.** Every tool reads the reader's bookmark from the graph (`(:Reader)-[:READ_UP_TO]->(:Section)`) and caps the query at it. A curious model can't ask for chapter 15, and names you haven't met yet don't resolve. You move the bookmark in the web app.
+| Label | Properties |
+| --- | --- |
+| `Book` | id, title, author, source, sections |
+| `Section` | book, index, label, title |
+| `Entity` (plus `Character`, `Place` or `Object`) | book, id, name, aliases, first_seen |
+| `Reader` | name |
 
-Claude Desktop config (`%APPDATA%\Claude\claude_desktop_config.json` on Windows, `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
+Relationships:
+
+| Relationship | Meaning |
+| --- | --- |
+| `(Book)-[:HAS_SECTION]->(Section)`, `(Section)-[:NEXT]->(Section)` | book structure |
+| `(Entity)-[:FIRST_APPEARS_IN]->(Section)` | where the reader first meets them |
+| `(Reader)-[:READ_UP_TO]->(Section)` | a reader's bookmark in a book |
+| `CHILD_OF`, `SIBLING_OF`, `MARRIED_TO`, `RELATIVE_OF`, `ENGAGED_TO`, `LOVES`, `FRIEND_OF`, `ENEMY_OF`, `WORKS_FOR`, `LIVES_AT`, `HIDING_AT`, `OWNS`, `WROTE`, `SUSPECTS`, `KILLED`, `SAME_PERSON_AS` | story facts, each with `revealed_in`, `retracted_in`, `quote`, `summary` |
+
+## Storage mode
+
+A single-file Relate store, `data/buddy.rl`, checked into the repo.
+
+- It's a local app with no server, which is what an embedded database is for.
+- One file is easy to commit and easy for anyone to open:
+  `relate --database data/buddy.rl --read-only "MATCH (b:Book) RETURN b.title, b.sections"`
+- The reviewed facts live in `data/books/<book>/facts.json`. `python -m buddy load` rebuilds the store from them.
+- Relate has a single writer and locks the file while a connection is open. Opening takes a few milliseconds, so the web app, the CLI and the MCP server each open a connection per operation and close it right away (retrying if the file is busy). That way all three can share the same store.
+
+## Setup
+
+Python 3.10 or newer.
+
+```
+git clone https://github.com/vinayakg18/spoiler-free-reading-buddy
+cd spoiler-free-reading-buddy
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app
+```
+
+Then open http://127.0.0.1:8000. The Hound of the Baskervilles is already loaded, so you don't need an API key to try it.
+
+## Adding a book
+
+Any Project Gutenberg book that's split into headed sections (chapters, parts, staves, letters) can be added from the app or the CLI. Books without headings are rejected.
+
+```
+python -m buddy search "a christmas carol"
+python -m buddy split 46      # preview how it splits
+python -m buddy add 46        # needs ANTHROPIC_API_KEY
+```
+
+`add` downloads the book, splits it, and sends it to Claude one section at a time, in order. For each section the model only gets that section's text and the facts found so far, so it can't tag something earlier than the book actually reveals it. Each quote is checked against the section text, and any that don't match are flagged.
+
+## Asking from Claude Desktop (MCP)
+
+`buddy/mcp_server.py` exposes the graph as MCP tools: `list_books`, `where_am_i`, `people_met`, `who_is`, `how_connected`, `chapter_recap`.
+
+The tools don't take a chapter. They read the reader's bookmark from the graph and cap every query at it, so the assistant can't ask about chapters you haven't read. You move the bookmark in the web app.
+
+Add this to `claude_desktop_config.json` (`%APPDATA%\Claude\` on Windows, `~/Library/Application Support/Claude/` on macOS):
 
 ```json
 {
@@ -49,83 +111,19 @@ Claude Desktop config (`%APPDATA%\Claude\claude_desktop_config.json` on Windows,
 }
 ```
 
-Then ask: *"I'm Vinayak, reading The Hound of the Baskervilles. Who is Beryl?"*
+Then ask something like "I'm Vinayak, reading The Hound of the Baskervilles. Who is Beryl?"
 
-The assistant is told to use only what the tools return. A model that already knows the book could still slip, so the tools are the guarantee and the instructions are a backstop.
+The assistant is told to answer only from the tools. A model that already knows the book could still slip, so the tools are what actually enforces it.
 
-To inspect the raw store with Relate's own MCP server instead (read-only, all chapters, so it will show spoilers):
+To look at the raw store (all chapters, so spoilers): `relate serve --mcp stdio --database data/buddy.rl --read-only`
 
-```
-relate serve --mcp stdio --database data/buddy.rl --read-only
-```
+## Limits
 
-### Adding a book on demand
+- Only books with headed sections.
+- Extracted facts can be wrong. The Hound of the Baskervilles was checked by hand; books you add aren't.
+- Reader names instead of accounts. It's a single-machine app for now.
 
-Search any Project Gutenberg title in the app. If the book is divided into headed sections (chapters, parts, staves, letters), the app:
-
-1. downloads it and splits it at the headings (books without headed sections are rejected),
-2. reads it **one section at a time, in order**. For each section, Claude sees only that section plus the facts found so far, and reports new facts and any earlier facts this section disproves,
-3. checks that every quote really appears in that section (unverified quotes are flagged for review),
-4. saves the facts to `data/books/<book>/facts.json` and loads them into Relate.
-
-Because the model never sees later sections while it processes section N, a fact can't be tagged earlier than the point where the book reveals it.
-
-## The graph model
-
-| Node | Key properties |
-| --- | --- |
-| `Book` | id, title, author, source, sections |
-| `Section` | book, index (reading order), label ("Chapter 7"), title |
-| `Entity:Character` / `Entity:Place` / `Entity:Object` | book, id, name, aliases, first_seen |
-| `Reader` | name |
-
-| Relationship | Meaning |
-| --- | --- |
-| `(Book)-[:HAS_SECTION]->(Section)`, `(Section)-[:NEXT]->(Section)` | Book structure |
-| `(Entity)-[:FIRST_APPEARS_IN]->(Section)` | Where the reader meets them |
-| `(Reader)-[:READ_UP_TO]->(Section)` | Each reader's bookmark per book |
-| Story relationships: `CHILD_OF`, `SIBLING_OF`, `MARRIED_TO`, `RELATIVE_OF`, `ENGAGED_TO`, `LOVES`, `FRIEND_OF`, `ENEMY_OF`, `WORKS_FOR`, `LIVES_AT`, `HIDING_AT`, `OWNS`, `WROTE`, `SUSPECTS`, `KILLED`, `SAME_PERSON_AS` | Each carries `revealed_in`, `retracted_in`, `quote`, `summary` |
-
-## Storage mode, and why
-
-**Single-file Relate store: `data/buddy.rl`.** It's committed to this repo, so you can inspect it with no setup:
-
-```
-relate --database data/buddy.rl --read-only "MATCH (b:Book) RETURN b.title, b.sections"
-```
-
-- The app runs on one machine with no server, which is exactly what an embedded store is for.
-- One file is easy to commit, copy and inspect.
-- The plain `facts.json` files are the reviewable source of truth. `python -m buddy load` rebuilds the store from them.
-- Relate allows a single writer and locks the file while a connection is open. Opening takes only a few milliseconds, so the web app, the command line and the MCP server each open a connection per operation, close it straight away, and retry briefly if the file is locked. That lets all three share one store file.
-
-## Setup
-
-Requires Python 3.10+.
-
-```
-git clone https://github.com/vinayakg18/spoiler-free-reading-buddy
-cd spoiler-free-reading-buddy
-python -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app:app
-```
-
-Open http://127.0.0.1:8000. *The Hound of the Baskervilles* is already in the store, so no API key is needed to try it.
-
-To add more books you need a Claude API key (`ANTHROPIC_API_KEY`):
-
-```
-python -m buddy search "a christmas carol"
-python -m buddy add 46        # Gutenberg id
-```
-
-## Limits and next steps
-
-- Only books divided into headed sections are supported.
-- Extracted facts can be wrong. The bundled book was reviewed by hand (see below). Books you add yourself are not.
-- Next: accounts instead of reader names, a hosted version, and letting readers flag wrong facts.
+Ideas for later: accounts, a hosted version, letting readers flag wrong facts.
 
 ## AI use
 
@@ -134,4 +132,4 @@ Required by the hackathon rules:
 - Built with help from Claude (Anthropic) through Claude Code.
 - The facts in `facts.json` were extracted by Claude one chapter at a time, then checked and fixed by hand.
 
-Built for the Relate by Neo4j hackathon. Book text is from Project Gutenberg (public domain).
+Book text is from Project Gutenberg (public domain).
