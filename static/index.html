@@ -11,7 +11,7 @@
   header { padding:20px 28px 8px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
   h1 { font-size:24px; margin:0; }
   header .tag { color:var(--muted); font-style:italic; }
-  main { display:grid; grid-template-columns: 360px 1fr; gap:20px; padding:12px 28px 40px; }
+  main { display:grid; grid-template-columns: 360px minmax(0, 1fr); max-width: 1400px; gap:20px; padding:12px 28px 40px; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
   label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-family: system-ui, sans-serif; }
@@ -89,6 +89,7 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const api = async (p, opt) => { const r = await fetch(p, opt); if (!r.ok) throw new Error(await r.text()); return r.json(); };
+const unquote = (s) => String(s ?? "").trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, "");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const REL = { CHILD_OF:"child of", SIBLING_OF:"sibling of", MARRIED_TO:"married to", RELATIVE_OF:"relative of", ENGAGED_TO:"engaged to", LOVES:"loves",
   FRIEND_OF:"friend of", ENEMY_OF:"enemy of", WORKS_FOR:"works for", LIVES_AT:"lives at", HIDING_AT:"hiding at",
@@ -125,7 +126,7 @@ function renderForm() {
   $("#ask").onclick = ask;
 }
 function fact(f) {
-  return `<div class="fact"><div>${esc(f.summary)}</div>${f.quote ? `<blockquote>“${esc(f.quote)}”</blockquote>` : ""}
+  return `<div class="fact"><div>${esc(f.summary)}</div>${f.quote ? `<blockquote>“${esc(unquote(f.quote))}”</blockquote>` : ""}
     <div class="meta">${f.revealed_in ? "Revealed in " + esc(secLabel(f.revealed_in)) : ""}</div></div>`;
 }
 function gone(f) {
@@ -158,7 +159,7 @@ async function ask() {
   }
   if (state.tab === "recap") {
     const r = await api(`/api/books/${b}/recap?ch=${ch}`);
-    a.innerHTML = `<h2>${esc(secLabel(ch))}</h2>` + (r.met.length ? `<p>New faces: ${r.met.map(esc).join(", ")}</p>` : "")
+    a.innerHTML = `<h2>${esc(secLabel(ch))}</h2>` + (r.story ? `<p>${esc(r.story)}</p><h3>Who's new and what changed</h3>` : "") + (r.met.length ? `<p>First appearances: ${r.met.map(esc).join(", ")}</p>` : "")
       + (r.new.length ? r.new.map(fact).join("") : `<div class="unknown">No new connections in this chapter.</div>`)
       + (r.disproved.length ? `<h3>Turned out to be false</h3>` + r.disproved.map(gone).join("") : "") + cypher(r.cypher);
   }

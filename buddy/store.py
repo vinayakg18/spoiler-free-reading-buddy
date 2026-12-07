@@ -76,8 +76,8 @@ class Store:
              {"b": bid, "t": b["title"], "a": b.get("author", ""), "s": b.get("source", ""), "n": len(doc["sections"])}),
         ]
         for s in doc["sections"]:
-            st.append(("MATCH (bk:Book {id: $b}) CREATE (bk)-[:HAS_SECTION]->(:Section {book: $b, index: $i, label: $l, title: $t})",
-                       {"b": bid, "i": s["index"], "l": s["label"], "t": s["title"]}))
+            st.append(("MATCH (bk:Book {id: $b}) CREATE (bk)-[:HAS_SECTION]->(:Section {book: $b, index: $i, label: $l, title: $t, summary: $sm})",
+                       {"b": bid, "i": s["index"], "l": s["label"], "t": s["title"], "sm": s.get("summary")}))
         st.append(("MATCH (a:Section {book: $b}), (c:Section {book: $b}) WHERE c.index = a.index + 1 CREATE (a)-[:NEXT]->(c)", {"b": bid}))
         for e in doc["entities"]:
             kind = e["kind"] if e["kind"] in ENTITY_KINDS else "Object"
@@ -152,7 +152,8 @@ class Store:
         gone = self.q("MATCH (a:Entity {book: $b})-[r]->(o:Entity) WHERE r.retracted_in = $ch "
                       "RETURN a.name AS from, type(r) AS rel, o.name AS to, r.summary AS summary, r.retraction AS why", trace, b=book, ch=ch)
         met = self.q("MATCH (e:Entity {book: $b, first_seen: $ch}) RETURN e.name AS name ORDER BY name", b=book, ch=ch)
-        return {"new": new, "disproved": gone, "met": [m["name"] for m in met]}
+        story = self.q("MATCH (s:Section {book: $b, index: $ch}) RETURN s.summary AS summary", trace, b=book, ch=ch)
+        return {"story": story[0]["summary"] if story else None, "new": new, "disproved": gone, "met": [m["name"] for m in met]}
 
     def map(self, book, ch):
         nodes = self.known_entities(book, ch)

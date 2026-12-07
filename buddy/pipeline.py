@@ -5,6 +5,7 @@ import re
 from . import gutenberg
 from .extract import extract_book
 from .splitter import split
+from .summarize import add_summaries
 from .store import BOOKS_DIR
 
 
@@ -33,6 +34,7 @@ def add_book(gid, store, progress=print):
             "source": f"https://www.gutenberg.org/ebooks/{gid}", "extracted_by": "claude-opus-5-5", "reviewed": False}
     doc = extract_book(book, sections, progress=progress)
     (folder / "facts.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    doc = add_summaries(folder / "facts.json", sections, progress=progress)
     progress("Saving to Relate")
     store.load_book(doc)
     return bid
