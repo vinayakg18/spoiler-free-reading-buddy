@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+data/books/*/facts.before-fix.json
+data/books/*/REVIEW.md

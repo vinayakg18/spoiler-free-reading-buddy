@@ -1,0 +1,6 @@
+relate-db>=1.5
+anthropic
+fastapi
+uvicorn
+httpx
+mcp>=2

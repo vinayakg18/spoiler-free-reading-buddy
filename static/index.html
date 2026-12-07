@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoiler-Free Reading Buddy</title>
+<style>
+  :root { --ink:#2b2520; --muted:#7a6f66; --paper:#faf6ef; --card:#fffdf9; --line:#e6dccd; --accent:#8a3b2e; --ok:#3f6b4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.5 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--paper); }
+  header { padding:20px 28px 8px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  h1 { font-size:24px; margin:0; }
+  header .tag { color:var(--muted); font-style:italic; }
+  main { display:grid; grid-template-columns: 360px 1fr; gap:20px; padding:12px 28px 40px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-family: system-ui, sans-serif; }
+  select, input, button { font: 15px system-ui, sans-serif; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:white; width:100%; }
+  button { background:var(--accent); color:white; border:none; cursor:pointer; width:auto; padding:8px 14px; }
+  button.ghost { background:none; color:var(--accent); border:1px solid var(--accent); }
+  .row { display:flex; gap:8px; align-items:center; }
+  input[type=range] { padding:0; border:none; accent-color: var(--accent); }
+  .chapter { font-size:18px; margin-top:6px; }
+  .chapter small { color:var(--muted); display:block; font-size:14px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button { background:none; color:var(--ink); border:1px solid var(--line); }
+  .tabs button.on { background:var(--ink); color:white; border-color:var(--ink); }
+  .answer h2 { font-size:20px; margin:4px 0 10px; }
+  .fact { padding:10px 0; border-top:1px solid var(--line); }
+  .fact:first-of-type { border-top:none; }
+  .fact .meta { font: 12px system-ui, sans-serif; color:var(--muted); }
+  blockquote { margin:6px 0 0; padding-left:10px; border-left:3px solid var(--line); color:#5a5048; font-style:italic; }
+  .gone { color:var(--muted); }
+  .gone .what { text-decoration: line-through; }
+  .gone .why { color:var(--accent); text-decoration:none; }
+  .unknown { font-size:18px; padding:18px; text-align:center; color:var(--muted); }
+  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0 12px; font-family: system-ui, sans-serif; }
+  .chain .n { background:var(--ink); color:white; border-radius:14px; padding:3px 10px; }
+  .chain .r { color:var(--muted); font-size:12px; }
+  svg { width:100%; height:420px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  svg text { font: 12px system-ui, sans-serif; fill: var(--ink); }
+  .log { font: 13px ui-monospace, monospace; color:var(--muted); white-space:pre-wrap; max-height:140px; overflow:auto; }
+  .hint { font: 13px system-ui, sans-serif; color:var(--muted); }
+  details.cy { margin-top:14px; font: 13px system-ui, sans-serif; }
+  details.cy summary { cursor:pointer; color:var(--accent); }
+  details.cy pre { background:#2b2520; color:#f3ece2; padding:10px 12px; border-radius:6px; overflow:auto; font: 12px/1.45 ui-monospace, monospace; white-space:pre-wrap; }
+  .results div { padding:6px 0; border-top:1px solid var(--line); font-size:14px; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spoiler-Free Reading Buddy</h1>
+  <span class="tag">Answers only from the chapters you've finished.</span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <label for="reader">Reader</label>
+      <input id="reader" list="readers" placeholder="Your name">
+      <datalist id="readers"></datalist>
+      <label for="book">Book</label>
+      <select id="book"></select>
+      <label for="ch">I've finished</label>
+      <input id="ch" type="range" min="1" max="1" value="1">
+      <div class="chapter" id="chLabel"></div>
+    </div>
+    <div class="card">
+      <strong>Add a book</strong>
+      <p class="hint">Any Project Gutenberg book split into chapters (or parts, staves, letters). Needs a Claude API key on this computer. Takes a few minutes.</p>
+      <div class="row"><input id="q" placeholder="Search title or author"><button id="go">Search</button></div>
+      <div class="results" id="results"></div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-t="who" class="on">Who is…?</button>
+        <button data-t="link">How are they connected?</button>
+        <button data-t="recap">What happened in this chapter?</button>
+      </div>
+      <div id="form"></div>
+    </div>
+    <div class="card answer" id="answer"><p class="hint">Pick a question above.</p></div>
+    <svg id="map" viewBox="0 0 800 420"></svg>
+    <p class="hint">Map of everyone you've met so far and how they're connected, as of your chapter.</p>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const api = async (p, opt) => { const r = await fetch(p, opt); if (!r.ok) throw new Error(await r.text()); return r.json(); };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REL = { CHILD_OF:"child of", SIBLING_OF:"sibling of", MARRIED_TO:"married to", RELATIVE_OF:"relative of", ENGAGED_TO:"engaged to", LOVES:"loves",
+  FRIEND_OF:"friend of", ENEMY_OF:"enemy of", WORKS_FOR:"works for", LIVES_AT:"lives at", HIDING_AT:"hiding at",
+  OWNS:"owns", WROTE:"wrote", SUSPECTS:"suspects", KILLED:"killed", SAME_PERSON_AS:"is secretly" };
+let state = { reader: localStorage.reader || "", book: null, ch: 1, sections: [], tab: "who", people: [] };
+const secLabel = (i) => { const s = state.sections.find(x => x.index === i); return s ? `${s.label}${s.title ? ": " + s.title : ""}` : `Section ${i}`; };
+
+async function init() {
+  $("#reader").value = state.reader;
+  const rs = await api("/api/readers"); $("#readers").innerHTML = rs.map(r => `<option value="${esc(r)}">`).join("");
+  const books = await api("/api/books");
+  $("#book").innerHTML = books.map(b => `<option value="${b.id}">${esc(b.title)} (${esc(b.author)})</option>`).join("");
+  if (books.length) { $("#book").value = localStorage.book && books.some(b => b.id === localStorage.book) ? localStorage.book : books[0].id; await pickBook(); }
+}
+async function pickBook() {
+  state.book = $("#book").value; localStorage.book = state.book;
+  state.sections = await api(`/api/books/${state.book}/sections`);
+  $("#ch").max = state.sections.length;
+  state.ch = state.reader ? (await api(`/api/progress?reader=${encodeURIComponent(state.reader)}&book=${state.book}`)).ch : 1;
+  $("#ch").value = state.ch; await refresh();
+}
+async function refresh() {
+  $("#chLabel").innerHTML = `${esc(secLabel(state.ch))}<small>Section ${state.ch} of ${state.sections.length}</small>`;
+  state.people = await api(`/api/books/${state.book}/entities?ch=${state.ch}`);
+  renderForm(); drawMap(); $("#answer").innerHTML = '<p class="hint">Ask a question above.</p>';
+}
+function opts(sel) { return state.people.map(p => `<option value="${p.id}" ${p.id===sel?"selected":""}>${esc(p.name)}</option>`).join(""); }
+function renderForm() {
+  const f = $("#form");
+  if (state.tab === "who") f.innerHTML = `<div class="row"><select id="e1">${opts()}</select><button id="ask">Ask</button></div>`;
+  if (state.tab === "link") f.innerHTML = `<div class="row"><select id="e1">${opts()}</select><select id="e2">${opts(state.people[1]?.id)}</select></div>
+    <label><input type="checkbox" id="fam" style="width:auto"> Family ties only</label><button id="ask">Ask</button>`;
+  if (state.tab === "recap") f.innerHTML = `<button id="ask">Recap ${esc(secLabel(state.ch))}</button>`;
+  $("#ask").onclick = ask;
+}
+function fact(f) {
+  return `<div class="fact"><div>${esc(f.summary)}</div>${f.quote ? `<blockquote>“${esc(f.quote)}”</blockquote>` : ""}
+    <div class="meta">${f.revealed_in ? "Revealed in " + esc(secLabel(f.revealed_in)) : ""}</div></div>`;
+}
+function gone(f) {
+  return `<div class="fact gone"><div><span class="what">${esc(f.summary)}</span> <span class="why">${esc(f.why || "Turned out to be false.")}</span></div>
+    <div class="meta">Believed from ${esc(secLabel(f.revealed_in))}, disproved in ${esc(secLabel(f.retracted_in))}</div></div>`;
+}
+function pretty(q) {
+  return q.replace(/\s+(MATCH|WHERE|RETURN|ORDER BY|AND \(r\.retracted)/g, "\n$1");
+}
+function cypher(list) {
+  if (!list || !list.length) return "";
+  return `<details class="cy"><summary>Show the Cypher (what Relate ran)</summary>` + list.map(c =>
+    `<pre>${esc(pretty(c.cypher))}\n\n// params: ${esc(JSON.stringify(c.params))}</pre>`).join("") + `</details>`;
+}
+async function ask() {
+  const a = $("#answer"), b = state.book, ch = state.ch;
+  if (state.tab === "who") {
+    const id = $("#e1").value, name = state.people.find(p => p.id === id)?.name;
+    const r = await api(`/api/books/${b}/who?id=${id}&ch=${ch}`);
+    a.innerHTML = `<h2>${esc(name)}</h2>` + (r.live.length ? r.live.map(fact).join("") : `<div class="unknown">Nothing more is known yet. Keep reading.</div>`)
+      + (r.disproved.length ? `<h3>What the book fooled you about</h3>` + r.disproved.map(gone).join("") : "") + cypher(r.cypher);
+  }
+  if (state.tab === "link") {
+    const x = $("#e1").value, y = $("#e2").value, fam = $("#fam").checked;
+    const r = await api(`/api/books/${b}/connection?a=${x}&b=${y}&ch=${ch}&family=${fam}`);
+    const nm = (id) => esc(state.people.find(p => p.id === id)?.name);
+    if (!r.path) { a.innerHTML = `<h2>${nm(x)} and ${nm(y)}</h2><div class="unknown">Not known yet as of ${esc(secLabel(ch))}. Keep reading.</div>` + cypher(r.cypher); return; }
+    const chain = r.path.names.map((n, i) => `<span class="n">${esc(n)}</span>` + (i < r.path.steps.length ? `<span class="r">${esc(REL[r.path.steps[i].rel] || r.path.steps[i].rel)}</span>` : "")).join("");
+    a.innerHTML = `<h2>${nm(x)} and ${nm(y)}</h2><div class="chain">${chain}</div>` + r.path.steps.map(fact).join("") + cypher(r.cypher);
+  }
+  if (state.tab === "recap") {
+    const r = await api(`/api/books/${b}/recap?ch=${ch}`);
+    a.innerHTML = `<h2>${esc(secLabel(ch))}</h2>` + (r.met.length ? `<p>New faces: ${r.met.map(esc).join(", ")}</p>` : "")
+      + (r.new.length ? r.new.map(fact).join("") : `<div class="unknown">No new connections in this chapter.</div>`)
+      + (r.disproved.length ? `<h3>Turned out to be false</h3>` + r.disproved.map(gone).join("") : "") + cypher(r.cypher);
+  }
+}
+async function drawMap() {
+  const m = await api(`/api/books/${state.book}/map?ch=${state.ch}`), svg = $("#map");
+  const n = m.nodes.length, cx = 400, cy = 210, R = 170, pos = {};
+  m.nodes.forEach((d, i) => { const t = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2; pos[d.id] = [cx + R * 1.6 * Math.cos(t), cy + R * Math.sin(t)]; });
+  const color = (d) => d.labels.includes("Place") ? "#3f6b4a" : d.labels.includes("Object") ? "#a07a2c" : "#8a3b2e";
+  svg.innerHTML = m.edges.filter(e => pos[e.source] && pos[e.target]).map(e => { const [a, b] = [pos[e.source], pos[e.target]];
+      return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#d7cbb9"/><text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}" fill="#9a8f86" font-size="10" text-anchor="middle">${esc(REL[e.rel] || e.rel)}</text>`; }).join("")
+    + m.nodes.map(d => { const [x, y] = pos[d.id]; return `<circle cx="${x}" cy="${y}" r="7" fill="${color(d)}"/><text x="${x}" y="${y - 11}" text-anchor="middle">${esc(d.name)}</text>`; }).join("");
+}
+$("#tabs").onclick = (e) => { if (!e.target.dataset.t) return; state.tab = e.target.dataset.t;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b === e.target)); renderForm(); };
+$("#book").onchange = pickBook;
+$("#reader").onchange = async () => { state.reader = $("#reader").value.trim(); localStorage.reader = state.reader; if (state.book) await pickBook(); };
+$("#ch").oninput = () => { state.ch = +$("#ch").value; $("#chLabel").innerHTML = `${esc(secLabel(state.ch))}<small>Section ${state.ch} of ${state.sections.length}</small>`; };
+$("#ch").onchange = async () => { if (state.reader) await api("/api/progress", { method: "PUT", headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({ reader: state.reader, book: state.book, ch: state.ch }) }); await refresh(); };
+$("#go").onclick = async () => {
+  const rs = await api(`/api/search?q=${encodeURIComponent($("#q").value)}`);
+  $("#results").innerHTML = rs.map(r => `<div><span>${esc(r.title)} <span class="hint">${esc(r.author)}</span></span><button class="ghost" data-id="${r.gutenberg_id}">Add</button></div>`).join("") || '<p class="hint">No books found.</p>';
+};
+$("#results").onclick = async (e) => {
+  const id = e.target.dataset.id; if (!id) return;
+  const { job } = await api("/api/books", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ gutenberg_id: +id }) });
+  const poll = async () => { const j = await api(`/api/jobs/${job}`); $("#log").textContent = j.log.join("\n") + (j.error ? "\nCould not add this book: " + j.error : "");
+    if (j.status === "running") setTimeout(poll, 2000); else if (j.status === "done") { await init(); $("#book").value = j.book; await pickBook(); } };
+  poll();
+};
+init();
+</script>
+</body>
+</html>

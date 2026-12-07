@@ -1,0 +1,1424 @@
+{
+  "book": {
+    "id": "the-hound-of-the-baskervilles",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "source": "https://www.gutenberg.org/ebooks/2852",
+    "extracted_by": "claude-opus-5-5",
+    "reviewed": true
+  },
+  "sections": [
+    {
+      "index": 1,
+      "label": "Chapter 1",
+      "title": "Mr. Sherlock Holmes"
+    },
+    {
+      "index": 2,
+      "label": "Chapter 2",
+      "title": "The Curse of the Baskervilles"
+    },
+    {
+      "index": 3,
+      "label": "Chapter 3",
+      "title": "The Problem"
+    },
+    {
+      "index": 4,
+      "label": "Chapter 4",
+      "title": "Sir Henry Baskerville"
+    },
+    {
+      "index": 5,
+      "label": "Chapter 5",
+      "title": "Three Broken Threads"
+    },
+    {
+      "index": 6,
+      "label": "Chapter 6",
+      "title": "Baskerville Hall"
+    },
+    {
+      "index": 7,
+      "label": "Chapter 7",
+      "title": "The Stapletons of Merripit House"
+    },
+    {
+      "index": 8,
+      "label": "Chapter 8",
+      "title": "First Report of Dr. Watson"
+    },
+    {
+      "index": 9,
+      "label": "Chapter 9",
+      "title": "The Light upon the Moor [Second Report of Dr. Watson]"
+    },
+    {
+      "index": 10,
+      "label": "Chapter 10",
+      "title": "Extract from the Diary of Dr. Watson"
+    },
+    {
+      "index": 11,
+      "label": "Chapter 11",
+      "title": "The Man on the Tor"
+    },
+    {
+      "index": 12,
+      "label": "Chapter 12",
+      "title": "Death on the Moor"
+    },
+    {
+      "index": 13,
+      "label": "Chapter 13",
+      "title": "Fixing the Nets"
+    },
+    {
+      "index": 14,
+      "label": "Chapter 14",
+      "title": "The Hound of the Baskervilles"
+    },
+    {
+      "index": 15,
+      "label": "Chapter 15",
+      "title": "A Retrospection"
+    }
+  ],
+  "entities": [
+    {
+      "id": "sherlock-holmes",
+      "name": "Sherlock Holmes",
+      "kind": "Character",
+      "aliases": [
+        "Holmes",
+        "Mr. Holmes"
+      ],
+      "first_seen": 1
+    },
+    {
+      "id": "watson",
+      "name": "Dr. Watson",
+      "kind": "Character",
+      "aliases": [
+        "Watson"
+      ],
+      "first_seen": 1
+    },
+    {
+      "id": "james-mortimer",
+      "name": "Dr. James Mortimer",
+      "kind": "Character",
+      "aliases": [
+        "Mortimer",
+        "Dr. Mortimer"
+      ],
+      "first_seen": 1
+    },
+    {
+      "id": "mortimers-stick",
+      "name": "Dr. Mortimer's walking stick",
+      "kind": "Object",
+      "aliases": [
+        "Penang lawyer",
+        "the stick"
+      ],
+      "first_seen": 1
+    },
+    {
+      "id": "grimpen",
+      "name": "Grimpen",
+      "kind": "Place",
+      "aliases": [
+        "Grimpen, Dartmoor"
+      ],
+      "first_seen": 1
+    },
+    {
+      "id": "charles-baskerville",
+      "name": "Sir Charles Baskerville",
+      "kind": "Character",
+      "aliases": [
+        "Sir Charles"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "baskerville-hall",
+      "name": "Baskerville Hall",
+      "kind": "Place",
+      "aliases": [
+        "the Hall"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "baskerville-manuscript",
+      "name": "The Baskerville manuscript",
+      "kind": "Object",
+      "aliases": [
+        "family paper",
+        "the manuscript"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "hugo-baskerville",
+      "name": "Hugo Baskerville",
+      "kind": "Character",
+      "aliases": [
+        "Hugo"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "barrymore",
+      "name": "Barrymore",
+      "kind": "Character",
+      "aliases": [
+        "Barrymore the butler"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "mrs-barrymore",
+      "name": "Mrs. Barrymore",
+      "kind": "Character",
+      "aliases": [],
+      "first_seen": 2
+    },
+    {
+      "id": "henry-baskerville",
+      "name": "Henry Baskerville",
+      "kind": "Character",
+      "aliases": [
+        "Mr. Henry Baskerville",
+        "Sir Henry"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "stapleton",
+      "name": "Mr. Stapleton",
+      "kind": "Character",
+      "aliases": [
+        "Stapleton",
+        "Jack Stapleton"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "frankland",
+      "name": "Mr. Frankland",
+      "kind": "Character",
+      "aliases": [],
+      "first_seen": 2
+    },
+    {
+      "id": "lafter-hall",
+      "name": "Lafter Hall",
+      "kind": "Place",
+      "aliases": [],
+      "first_seen": 2
+    },
+    {
+      "id": "the-hound",
+      "name": "The Hound of the Baskervilles",
+      "kind": "Character",
+      "aliases": [
+        "the hound"
+      ],
+      "first_seen": 2
+    },
+    {
+      "id": "rodger-baskerville",
+      "name": "Rodger Baskerville",
+      "kind": "Character",
+      "aliases": [
+        "Rodger"
+      ],
+      "first_seen": 3
+    },
+    {
+      "id": "northumberland-hotel",
+      "name": "Northumberland Hotel",
+      "kind": "Place",
+      "aliases": [],
+      "first_seen": 4
+    },
+    {
+      "id": "warning-letter",
+      "name": "The pasted warning letter",
+      "kind": "Object",
+      "aliases": [
+        "As you value your life or your reason keep away from the moor"
+      ],
+      "first_seen": 4
+    },
+    {
+      "id": "bearded-man",
+      "name": "The bearded man in the cab",
+      "kind": "Character",
+      "aliases": [
+        "the spy"
+      ],
+      "first_seen": 4
+    },
+    {
+      "id": "cartwright",
+      "name": "Cartwright",
+      "kind": "Character",
+      "aliases": [],
+      "first_seen": 4
+    },
+    {
+      "id": "wilson",
+      "name": "Wilson",
+      "kind": "Character",
+      "aliases": [],
+      "first_seen": 4
+    },
+    {
+      "id": "james-desmond",
+      "name": "James Desmond",
+      "kind": "Character",
+      "aliases": [
+        "Desmond"
+      ],
+      "first_seen": 5
+    },
+    {
+      "id": "john-clayton",
+      "name": "John Clayton",
+      "kind": "Character",
+      "aliases": [
+        "Clayton",
+        "the cabman"
+      ],
+      "first_seen": 5
+    },
+    {
+      "id": "miss-stapleton",
+      "name": "Miss Stapleton",
+      "kind": "Character",
+      "aliases": [
+        "Stapleton's sister",
+        "Beryl"
+      ],
+      "first_seen": 6
+    },
+    {
+      "id": "mrs-mortimer",
+      "name": "Mrs. Mortimer",
+      "kind": "Character",
+      "aliases": [
+        "Dr. Mortimer's wife"
+      ],
+      "first_seen": 6
+    },
+    {
+      "id": "selden",
+      "name": "Selden",
+      "kind": "Character",
+      "aliases": [
+        "the Notting Hill murderer",
+        "the escaped convict"
+      ],
+      "first_seen": 6
+    },
+    {
+      "id": "perkins",
+      "name": "Perkins",
+      "kind": "Character",
+      "aliases": [
+        "the coachman"
+      ],
+      "first_seen": 6
+    },
+    {
+      "id": "merripit-house",
+      "name": "Merripit House",
+      "kind": "Place",
+      "aliases": [],
+      "first_seen": 7
+    },
+    {
+      "id": "grimpen-mire",
+      "name": "Grimpen Mire",
+      "kind": "Place",
+      "aliases": [
+        "the great Grimpen Mire"
+      ],
+      "first_seen": 7
+    },
+    {
+      "id": "man-on-the-tor",
+      "name": "The man on the tor",
+      "kind": "Character",
+      "aliases": [
+        "tall, thin man on the tor"
+      ],
+      "first_seen": 9
+    },
+    {
+      "id": "cleft-tor",
+      "name": "Cleft Tor",
+      "kind": "Place",
+      "aliases": [],
+      "first_seen": 9
+    },
+    {
+      "id": "laura-lyons",
+      "name": "Laura Lyons",
+      "kind": "Character",
+      "aliases": [
+        "L. L.",
+        "Mrs. Laura Lyons"
+      ],
+      "first_seen": 10
+    },
+    {
+      "id": "coombe-tracey",
+      "name": "Coombe Tracey",
+      "kind": "Place",
+      "aliases": [],
+      "first_seen": 10
+    },
+    {
+      "id": "ll-letter",
+      "name": "The burned letter signed L. L.",
+      "kind": "Object",
+      "aliases": [],
+      "first_seen": 10
+    },
+    {
+      "id": "stone-huts",
+      "name": "The stone huts on the moor",
+      "kind": "Place",
+      "aliases": [
+        "old houses on the hillside"
+      ],
+      "first_seen": 10
+    },
+    {
+      "id": "lestrade",
+      "name": "Lestrade",
+      "kind": "Character",
+      "aliases": [
+        "Inspector Lestrade"
+      ],
+      "first_seen": 13
+    },
+    {
+      "id": "tin-mine-island",
+      "name": "The old tin mine on the island in the mire",
+      "kind": "Place",
+      "aliases": [
+        "bog-girt island"
+      ],
+      "first_seen": 14
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "kind": "Character",
+      "aliases": [
+        "Antonio"
+      ],
+      "first_seen": 15
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "from": "watson",
+      "rel": "FRIEND_OF",
+      "to": "sherlock-holmes",
+      "quote": "“No, this is my friend Dr. Watson.”",
+      "summary": "Dr. Watson is Sherlock Holmes's friend and companion.",
+      "revealed_in": 1,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f2",
+      "from": "james-mortimer",
+      "rel": "OWNS",
+      "to": "mortimers-stick",
+      "quote": "I would not lose that stick for the world.",
+      "summary": "The walking stick left behind belongs to Dr. James Mortimer, a gift from friends at Charing Cross Hospital.",
+      "revealed_in": 1,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f3",
+      "from": "james-mortimer",
+      "rel": "LIVES_AT",
+      "to": "grimpen",
+      "quote": "“Mortimer, James, M.R.C.S., 1882, Grimpen, Dartmoor, Devon.",
+      "summary": "Dr. Mortimer is a country doctor based at Grimpen on Dartmoor, Devon.",
+      "revealed_in": 1,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f4",
+      "from": "james-mortimer",
+      "rel": "FRIEND_OF",
+      "to": "charles-baskerville",
+      "quote": "I may say that I was his personal friend as well as his medical attendant.",
+      "summary": "Dr. Mortimer was Sir Charles's friend and doctor.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f5",
+      "from": "charles-baskerville",
+      "rel": "LIVES_AT",
+      "to": "baskerville-hall",
+      "quote": "It is only two years since he took up his residence at Baskerville Hall",
+      "summary": "Sir Charles lived at Baskerville Hall.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f6",
+      "from": "barrymore",
+      "rel": "WORKS_FOR",
+      "to": "charles-baskerville",
+      "quote": "his indoor servants at Baskerville Hall consisted of a married couple named Barrymore, the husband acting as butler and the wife as housekeeper.",
+      "summary": "Barrymore was Sir Charles's butler.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f7",
+      "from": "barrymore",
+      "rel": "MARRIED_TO",
+      "to": "mrs-barrymore",
+      "quote": "his indoor servants at Baskerville Hall consisted of a married couple named Barrymore, the husband acting as butler and the wife as housekeeper.",
+      "summary": "The Barrymores are a married couple; she is the housekeeper.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f8",
+      "from": "henry-baskerville",
+      "rel": "RELATIVE_OF",
+      "to": "charles-baskerville",
+      "quote": "the son of Sir Charles Baskerville’s younger brother.",
+      "summary": "Henry Baskerville is Sir Charles's nephew and heir (son of his younger brother).",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f9",
+      "from": "the-hound",
+      "rel": "KILLED",
+      "to": "hugo-baskerville",
+      "quote": "And even as they looked the thing tore the throat out of Hugo Baskerville",
+      "summary": "According to the legend, a hellish hound killed Hugo Baskerville.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f10",
+      "from": "hugo-baskerville",
+      "rel": "WROTE",
+      "to": "baskerville-manuscript",
+      "quote": "[This from Hugo Baskerville to his sons Rodger and John, with instructions that they say nothing thereof to their sister Elizabeth.]",
+      "summary": "The manuscript was written by a later Hugo Baskerville to his sons.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f11",
+      "from": "stapleton",
+      "rel": "FRIEND_OF",
+      "to": "charles-baskerville",
+      "quote": "Mr. Stapleton, a mutual friend who was much concerned at his state of health, was of the same opinion.",
+      "summary": "Stapleton, a naturalist, was a friend of Sir Charles.",
+      "revealed_in": 2,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f12",
+      "from": "rodger-baskerville",
+      "rel": "SIBLING_OF",
+      "to": "charles-baskerville",
+      "quote": "The only other kinsman whom we have been able to trace was\n      Rodger Baskerville, the youngest of three brothers of whom poor\n      Sir Charles was the elder.",
+      "summary": "Rodger Baskerville was the youngest brother of Sir Charles; he fled to Central America and died there in 1876.",
+      "revealed_in": 3,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f13",
+      "from": "henry-baskerville",
+      "rel": "LIVES_AT",
+      "to": "northumberland-hotel",
+      "quote": "The address, “Sir Henry Baskerville, Northumberland Hotel,” was printed in rough characters; the post-mark “Charing Cross,” and the date of posting the preceding evening.",
+      "summary": "Sir Henry is staying at the Northumberland Hotel in London.",
+      "revealed_in": 4,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f15",
+      "from": "henry-baskerville",
+      "rel": "FRIEND_OF",
+      "to": "james-mortimer",
+      "quote": "if my friend here had not proposed coming round to you this morning I should have come on my own account.",
+      "summary": "Sir Henry regards Dr. Mortimer as his friend.",
+      "revealed_in": 4,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f16",
+      "from": "bearded-man",
+      "rel": "ENEMY_OF",
+      "to": "henry-baskerville",
+      "quote": "it was evident from what we have heard that Baskerville has been very closely shadowed by someone since he has been in town.",
+      "summary": "A bearded man in a cab is secretly shadowing Sir Henry around London.",
+      "revealed_in": 4,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f17",
+      "from": "wilson",
+      "rel": "FRIEND_OF",
+      "to": "sherlock-holmes",
+      "quote": "You saved my good name, and perhaps my life.",
+      "summary": "Wilson, a messenger-office manager, is grateful to Holmes for helping him in a past case.",
+      "revealed_in": 4,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f18",
+      "from": "cartwright",
+      "rel": "WORKS_FOR",
+      "to": "sherlock-holmes",
+      "quote": "Now, Cartwright, there are the names of twenty-three hotels here, all in the immediate neighbourhood of Charing Cross.",
+      "summary": "Holmes hires the messenger boy Cartwright to search hotel waste-paper for the cut-up Times.",
+      "revealed_in": 4,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f19",
+      "from": "sherlock-holmes",
+      "rel": "SUSPECTS",
+      "to": "barrymore",
+      "quote": "We had best ascertain if he is really there, or if by any possibility he might be in London.",
+      "summary": "Holmes suspects the black-bearded butler Barrymore might be the spy following Sir Henry in London.",
+      "revealed_in": 5,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f20",
+      "from": "barrymore",
+      "rel": "LIVES_AT",
+      "to": "baskerville-hall",
+      "quote": "He is in charge of the Hall.",
+      "summary": "Barrymore lives at and looks after Baskerville Hall.",
+      "revealed_in": 5,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f21",
+      "from": "watson",
+      "rel": "FRIEND_OF",
+      "to": "henry-baskerville",
+      "quote": "If you will come down to Baskerville Hall and see me through I’ll never forget it.",
+      "summary": "Watson agrees to accompany Sir Henry to Baskerville Hall as his companion and protector.",
+      "revealed_in": 5,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f22",
+      "from": "bearded-man",
+      "rel": "ENEMY_OF",
+      "to": "sherlock-holmes",
+      "quote": "I tell you, Watson, this time we have got a foeman who is worthy of our steel.",
+      "summary": "The bearded spy outwits Holmes and gives Holmes's own name to the cabman, becoming his worthy foe.",
+      "revealed_in": 5,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f23",
+      "from": "bearded-man",
+      "rel": "SAME_PERSON_AS",
+      "to": "sherlock-holmes",
+      "quote": "“His name,” said the cabman, “was Mr. Sherlock Holmes.”",
+      "summary": "The bearded spy told the cabman his name was Sherlock Holmes (a false claim).",
+      "revealed_in": 5,
+      "retracted_in": 12,
+      "quote_found": true,
+      "checked": false,
+      "retraction": {
+        "quote": "So I read the riddle.",
+        "summary": "The bearded spy was not Holmes but, Holmes believes, Stapleton.",
+        "quote_found": true
+      }
+    },
+    {
+      "id": "f24",
+      "from": "miss-stapleton",
+      "rel": "SIBLING_OF",
+      "to": "stapleton",
+      "quote": "There is this naturalist, Stapleton, and there is his sister, who is said to be a young lady of attractions.",
+      "summary": "Stapleton the naturalist has a sister living with him on the moor.",
+      "revealed_in": 6,
+      "retracted_in": 12,
+      "quote_found": true,
+      "checked": false,
+      "retraction": {
+        "quote": "I repeat that the lady is his wife and not his sister.",
+        "summary": "Miss Stapleton is not Stapleton's sister but his wife.",
+        "quote_found": true
+      }
+    },
+    {
+      "id": "f25",
+      "from": "james-mortimer",
+      "rel": "MARRIED_TO",
+      "to": "mrs-mortimer",
+      "quote": "My wife is expecting me.",
+      "summary": "Dr. Mortimer is married.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f26",
+      "from": "sherlock-holmes",
+      "rel": "SUSPECTS",
+      "to": "mrs-barrymore",
+      "quote": "No, no, we will preserve them upon our list of suspects.",
+      "summary": "Holmes keeps both Barrymores on his list of suspects.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f27",
+      "from": "perkins",
+      "rel": "WORKS_FOR",
+      "to": "henry-baskerville",
+      "quote": "The coachman, a hard-faced, gnarled little fellow, saluted Sir Henry Baskerville, and in a few minutes we were flying swiftly down the broad, white road.",
+      "summary": "Perkins, the coachman, drives for Sir Henry.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f28",
+      "from": "barrymore",
+      "rel": "WORKS_FOR",
+      "to": "henry-baskerville",
+      "quote": "He stood in front of us now with the subdued manner of a well-trained servant.",
+      "summary": "Barrymore now serves Sir Henry as butler at the Hall.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f29",
+      "from": "henry-baskerville",
+      "rel": "LIVES_AT",
+      "to": "baskerville-hall",
+      "quote": "To think that this should be the same hall in which for five hundred years my people have lived.",
+      "summary": "Sir Henry takes up residence at Baskerville Hall.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f30",
+      "from": "selden",
+      "rel": "HIDING_AT",
+      "to": "grimpen",
+      "quote": "Somewhere there, on that desolate plain, was lurking this fiendish man, hiding in a burrow like a wild beast,",
+      "summary": "The escaped convict Selden is hiding somewhere on the moor.",
+      "revealed_in": 6,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f31",
+      "from": "stapleton",
+      "rel": "LIVES_AT",
+      "to": "merripit-house",
+      "quote": "I am Stapleton, of Merripit House.",
+      "summary": "Stapleton, the naturalist, lives at Merripit House on the moor.",
+      "revealed_in": 7,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f32",
+      "from": "miss-stapleton",
+      "rel": "LIVES_AT",
+      "to": "merripit-house",
+      "quote": "Perhaps you will spare an hour that I may have the pleasure of introducing you to my sister.",
+      "summary": "Miss Stapleton (Beryl) lives with her brother at Merripit House.",
+      "revealed_in": 7,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f33",
+      "from": "watson",
+      "rel": "SUSPECTS",
+      "to": "barrymore",
+      "quote": "Was it possible that it was Barrymore, after all, whom we had seen in the cab in Regent Street?",
+      "summary": "Watson suspects Barrymore may have been the bearded spy in London.",
+      "revealed_in": 7,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f34",
+      "from": "stapleton",
+      "rel": "FRIEND_OF",
+      "to": "james-mortimer",
+      "quote": "You may possibly have heard my name from our mutual friend, Mortimer.",
+      "summary": "Stapleton calls Dr. Mortimer his friend.",
+      "revealed_in": 7,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f35",
+      "from": "stapleton",
+      "rel": "SIBLING_OF",
+      "to": "miss-stapleton",
+      "quote": "There could not have been a greater contrast between brother and sister",
+      "summary": "Stapleton (Jack) and Beryl are presented as brother and sister.",
+      "revealed_in": 7,
+      "retracted_in": 12,
+      "quote_found": true,
+      "checked": false,
+      "retraction": {
+        "quote": "I repeat that the lady is his wife and not his sister.",
+        "summary": "Stapleton and the woman are husband and wife, not siblings.",
+        "quote_found": true
+      }
+    },
+    {
+      "id": "f36",
+      "from": "miss-stapleton",
+      "rel": "FRIEND_OF",
+      "to": "charles-baskerville",
+      "quote": "We knew him very intimately, for his favourite walk was over the moor to our house.",
+      "summary": "Miss Stapleton knew Sir Charles well; he often walked to their house.",
+      "revealed_in": 7,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f37",
+      "from": "henry-baskerville",
+      "rel": "LOVES",
+      "to": "miss-stapleton",
+      "quote": "From the first moment that he saw her he appeared to be strongly attracted by her, and I am much mistaken if the feeling was not mutual.",
+      "summary": "Sir Henry is strongly attracted to Miss Stapleton.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f38",
+      "from": "miss-stapleton",
+      "rel": "LOVES",
+      "to": "henry-baskerville",
+      "quote": "From the first moment that he saw her he appeared to be strongly attracted by her, and I am much mistaken if the feeling was not mutual.",
+      "summary": "Watson believes Miss Stapleton returns Sir Henry's feelings.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f39",
+      "from": "frankland",
+      "rel": "LIVES_AT",
+      "to": "lafter-hall",
+      "quote": "This is Mr. Frankland, of Lafter Hall, who lives some four miles to the south of us.",
+      "summary": "Mr. Frankland lives at Lafter Hall, four miles south of Baskerville Hall.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f40",
+      "from": "frankland",
+      "rel": "ENEMY_OF",
+      "to": "james-mortimer",
+      "quote": "there are rumours that he intends to prosecute Dr. Mortimer for opening a grave without the consent of the next of kin",
+      "summary": "The litigious Frankland reportedly plans to sue Dr. Mortimer over his excavation of a skull.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f41",
+      "from": "watson",
+      "rel": "SUSPECTS",
+      "to": "barrymore",
+      "quote": "I have always felt that there was something singular and questionable in this man’s character, but the adventure of last night brings all my suspicions to a head.",
+      "summary": "Watson grows more suspicious of Barrymore after seeing him signal secretly from a window at night.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f42",
+      "from": "watson",
+      "rel": "SUSPECTS",
+      "to": "mrs-barrymore",
+      "quote": "Sometimes I wonder if she has a guilty memory which haunts her",
+      "summary": "Watson wonders whether Mrs. Barrymore's constant weeping hides a guilty secret.",
+      "revealed_in": 8,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f43",
+      "from": "mrs-barrymore",
+      "rel": "SIBLING_OF",
+      "to": "selden",
+      "quote": "Yes, sir, my name was Selden, and he is my younger brother.",
+      "summary": "Mrs. Barrymore is the elder sister of the escaped convict Selden.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f44",
+      "from": "barrymore",
+      "rel": "FRIEND_OF",
+      "to": "selden",
+      "quote": "if there was an answer my husband took out some bread and meat to him.",
+      "summary": "Barrymore secretly helps his wife's brother Selden by signalling and bringing him food on the moor.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f45",
+      "from": "mrs-barrymore",
+      "rel": "FRIEND_OF",
+      "to": "selden",
+      "quote": "We cannot let him perish at our very gates.",
+      "summary": "Mrs. Barrymore has been secretly feeding and sheltering her convict brother.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f46",
+      "from": "stapleton",
+      "rel": "ENEMY_OF",
+      "to": "henry-baskerville",
+      "quote": "it seemed to me that Stapleton was abusing Sir Henry, who offered explanations, which became more angry as the other refused to accept them.",
+      "summary": "Stapleton angrily confronts Sir Henry for courting his sister, though he later apologizes.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f47",
+      "from": "henry-baskerville",
+      "rel": "LOVES",
+      "to": "miss-stapleton",
+      "quote": "With that I offered in as many words to marry her, but before she could answer, down came this brother of hers",
+      "summary": "Sir Henry proposes marriage to Miss Stapleton but is interrupted before she can answer.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f48",
+      "from": "selden",
+      "rel": "HIDING_AT",
+      "to": "cleft-tor",
+      "quote": "Out by the Cleft Tor, I think.",
+      "summary": "Selden's signal light appears to come from near the Cleft Tor, where he is hiding.",
+      "revealed_in": 9,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f49",
+      "from": "laura-lyons",
+      "rel": "CHILD_OF",
+      "to": "frankland",
+      "quote": "“She is Frankland’s daughter.”",
+      "summary": "Laura Lyons is the daughter of Mr. Frankland.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f50",
+      "from": "laura-lyons",
+      "rel": "LIVES_AT",
+      "to": "coombe-tracey",
+      "quote": "There is Laura Lyons—her initials are L. L.—but she lives in Coombe Tracey.",
+      "summary": "Laura Lyons lives in Coombe Tracey.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f51",
+      "from": "laura-lyons",
+      "rel": "WROTE",
+      "to": "ll-letter",
+      "quote": "Beneath it were signed the initials L. L.",
+      "summary": "A woman signing as L. L. wrote to Sir Charles asking him to be at the gate by ten o'clock.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f52",
+      "from": "watson",
+      "rel": "SUSPECTS",
+      "to": "laura-lyons",
+      "quote": "if I can see this Mrs. Laura Lyons, of equivocal reputation, a long step will have been made towards clearing one incident in this chain of mysteries.",
+      "summary": "Watson suspects Laura Lyons is the L. L. who lured Sir Charles to the gate.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f53",
+      "from": "man-on-the-tor",
+      "rel": "HIDING_AT",
+      "to": "stone-huts",
+      "quote": "“Among the old houses on the hillside—the stone huts where the old folk used to live.”",
+      "summary": "The mysterious stranger on the moor is hiding in the ancient stone huts.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f54",
+      "from": "laura-lyons",
+      "rel": "ENEMY_OF",
+      "to": "frankland",
+      "quote": "Her father refused to have anything to do with her because she had married without his consent",
+      "summary": "Frankland disowned his daughter Laura after she married without his consent.",
+      "revealed_in": 10,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f55",
+      "from": "stapleton",
+      "rel": "FRIEND_OF",
+      "to": "laura-lyons",
+      "quote": "One was Mr. Stapleton, a neighbour and intimate friend of Sir Charles’s. He was exceedingly kind, and it was through him that Sir Charles learned about my affairs.",
+      "summary": "Laura Lyons says Stapleton was one of the kind gentlemen who helped her.",
+      "revealed_in": 11,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f56",
+      "from": "charles-baskerville",
+      "rel": "FRIEND_OF",
+      "to": "laura-lyons",
+      "quote": "If I am able to support myself it is largely due to the interest which he took in my unhappy situation.",
+      "summary": "Sir Charles generously helped Laura Lyons support herself.",
+      "revealed_in": 11,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f57",
+      "from": "man-on-the-tor",
+      "rel": "SAME_PERSON_AS",
+      "to": "sherlock-holmes",
+      "quote": "“It is a lovely evening, my dear Watson,” said a well-known voice.",
+      "summary": "The mysterious man living in the stone hut turns out to be Sherlock Holmes.",
+      "revealed_in": 11,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f58",
+      "from": "miss-stapleton",
+      "rel": "MARRIED_TO",
+      "to": "stapleton",
+      "quote": "The lady who has passed here as Miss Stapleton is in reality his wife.",
+      "summary": "Holmes reveals that the woman posing as Stapleton's sister is actually his wife.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f59",
+      "from": "stapleton",
+      "rel": "SAME_PERSON_AS",
+      "to": "bearded-man",
+      "quote": "So I read the riddle.",
+      "summary": "Holmes believes Stapleton was the bearded man who shadowed them in London.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f60",
+      "from": "miss-stapleton",
+      "rel": "WROTE",
+      "to": "warning-letter",
+      "quote": "Exactly.",
+      "summary": "Holmes agrees that the pasted warning letter came from Stapleton's wife.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f61",
+      "from": "laura-lyons",
+      "rel": "LOVES",
+      "to": "stapleton",
+      "quote": "In that case, regarding Stapleton as an unmarried man, she counted no doubt upon becoming his wife.",
+      "summary": "Laura Lyons is intimate with Stapleton and hopes to marry him.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f62",
+      "from": "sherlock-holmes",
+      "rel": "SUSPECTS",
+      "to": "stapleton",
+      "quote": "It is murder, Watson—refined, cold-blooded, deliberate murder.",
+      "summary": "Holmes suspects Stapleton of plotting murder against the Baskervilles.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f63",
+      "from": "stapleton",
+      "rel": "OWNS",
+      "to": "the-hound",
+      "quote": "if we were to drag this great dog to the light of day it would not help us in putting a rope round the neck of its master.",
+      "summary": "Holmes believes Stapleton is the master of the deadly hound.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f64",
+      "from": "the-hound",
+      "rel": "KILLED",
+      "to": "selden",
+      "quote": "It is clear enough that the hound has been laid on from some article of Sir Henry’s—the boot which was abstracted in the hotel, in all probability—and so ran this man down.",
+      "summary": "The hound chased Selden, wearing Sir Henry's old clothes, to his fatal fall.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f65",
+      "from": "stapleton",
+      "rel": "ENEMY_OF",
+      "to": "sherlock-holmes",
+      "quote": "we have never had a foeman more worthy of our steel.",
+      "summary": "Holmes regards Stapleton as his most worthy foe.",
+      "revealed_in": 12,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f66",
+      "from": "stapleton",
+      "rel": "SAME_PERSON_AS",
+      "to": "hugo-baskerville",
+      "quote": "The face of Stapleton had sprung out of the canvas.",
+      "summary": "Stapleton's face matches the portrait of wicked Hugo, showing he is secretly a Baskerville (a family throwback, not literally Hugo).",
+      "revealed_in": 13,
+      "retracted_in": 15,
+      "quote_found": true,
+      "checked": false,
+      "retraction": {
+        "quote": "My inquiries show beyond all question that the family portrait did not lie, and that this fellow was indeed a Baskerville.",
+        "summary": "Stapleton is not literally Hugo Baskerville; he is Rodger Baskerville's son, a family descendant.",
+        "quote_found": true
+      }
+    },
+    {
+      "id": "f67",
+      "from": "stapleton",
+      "rel": "ENGAGED_TO",
+      "to": "laura-lyons",
+      "quote": "this man had offered me marriage on condition that I could get a divorce from my husband.",
+      "summary": "Stapleton promised to marry Laura Lyons once she obtained a divorce.",
+      "revealed_in": 13,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f68",
+      "from": "laura-lyons",
+      "rel": "ENEMY_OF",
+      "to": "stapleton",
+      "quote": "He has lied to me, the villain, in every conceivable way.",
+      "summary": "On learning Stapleton is married, Laura Lyons turns against him.",
+      "revealed_in": 13,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f69",
+      "from": "stapleton",
+      "rel": "WROTE",
+      "to": "ll-letter",
+      "quote": "He dictated it.",
+      "summary": "Stapleton dictated the L. L. letter luring Sir Charles to the gate.",
+      "revealed_in": 13,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f70",
+      "from": "lestrade",
+      "rel": "FRIEND_OF",
+      "to": "sherlock-holmes",
+      "quote": "He is the best of the professionals, I think, and we may need his assistance.",
+      "summary": "Inspector Lestrade comes from London to assist Holmes.",
+      "revealed_in": 13,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f71",
+      "from": "stapleton",
+      "rel": "ENEMY_OF",
+      "to": "henry-baskerville",
+      "quote": "“With designs upon the succession.”",
+      "summary": "Stapleton, a hidden Baskerville, aims to seize Sir Henry's inheritance.",
+      "revealed_in": 13,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f72",
+      "from": "sherlock-holmes",
+      "rel": "KILLED",
+      "to": "the-hound",
+      "quote": "But the next instant Holmes had emptied five barrels of his revolver into the creature’s flank.",
+      "summary": "Holmes shoots and kills the hound as it attacks Sir Henry.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f73",
+      "from": "miss-stapleton",
+      "rel": "ENEMY_OF",
+      "to": "stapleton",
+      "quote": "Oh, this villain! See how he has treated me!",
+      "summary": "Mrs. Stapleton, beaten and tied up by her husband, turns against him and helps Holmes track him.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f74",
+      "from": "stapleton",
+      "rel": "ENEMY_OF",
+      "to": "miss-stapleton",
+      "quote": "As her beautiful head fell upon her chest I saw the clear red weal of a whiplash across her neck.",
+      "summary": "Stapleton has abused his wife and left her bound and gagged.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f75",
+      "from": "stapleton",
+      "rel": "HIDING_AT",
+      "to": "tin-mine-island",
+      "quote": "It was there that he kept his hound and there also he had made preparations so that he might have a refuge.",
+      "summary": "Stapleton kept the hound at an old tin mine on an island in the mire and planned it as his refuge.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f76",
+      "from": "stapleton",
+      "rel": "KILLED",
+      "to": "charles-baskerville",
+      "quote": "It was suggested, of course, by the story of the family hell-hound, and by the desire to frighten old Sir Charles to death.",
+      "summary": "Holmes explains Stapleton used the phosphorescent hound to frighten Sir Charles to death.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f77",
+      "from": "henry-baskerville",
+      "rel": "FRIEND_OF",
+      "to": "sherlock-holmes",
+      "quote": "“You have saved my life.”",
+      "summary": "Sir Henry thanks Holmes for saving his life.",
+      "revealed_in": 14,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f78",
+      "from": "stapleton",
+      "rel": "CHILD_OF",
+      "to": "rodger-baskerville",
+      "quote": "He was a son of that Rodger Baskerville, the younger brother of Sir Charles, who fled with a sinister reputation to South America, where he was said to have died unmarried.",
+      "summary": "Stapleton is the son of Rodger Baskerville, Sir Charles's younger brother.",
+      "revealed_in": 15,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f79",
+      "from": "anthony",
+      "rel": "WORKS_FOR",
+      "to": "stapleton",
+      "quote": "There was an old manservant at Merripit House, whose name was Anthony.",
+      "summary": "Anthony was the Stapletons' old manservant, who probably cared for the hound.",
+      "revealed_in": 15,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f80",
+      "from": "anthony",
+      "rel": "LIVES_AT",
+      "to": "merripit-house",
+      "quote": "There was an old manservant at Merripit House, whose name was Anthony.",
+      "summary": "Anthony lived at Merripit House as a servant.",
+      "revealed_in": 15,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f81",
+      "from": "cartwright",
+      "rel": "WORKS_FOR",
+      "to": "sherlock-holmes",
+      "quote": "Cartwright had come down with me, and in his disguise as a country boy he was of great assistance to me.",
+      "summary": "Cartwright secretly assisted Holmes on the moor, bringing him food and linen.",
+      "revealed_in": 15,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    },
+    {
+      "id": "f82",
+      "from": "sherlock-holmes",
+      "rel": "HIDING_AT",
+      "to": "coombe-tracey",
+      "quote": "I stayed for the most part at Coombe Tracey, and only used the hut upon the moor when it was necessary to be near the scene of action.",
+      "summary": "Holmes secretly stayed mostly at Coombe Tracey while investigating.",
+      "revealed_in": 15,
+      "retracted_in": null,
+      "quote_found": true,
+      "checked": false
+    }
+  ]
+}
