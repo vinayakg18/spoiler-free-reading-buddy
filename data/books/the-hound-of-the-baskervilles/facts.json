@@ -11,77 +11,92 @@
     {
       "index": 1,
       "label": "Chapter 1",
-      "title": "Mr. Sherlock Holmes"
+      "title": "Mr. Sherlock Holmes",
+      "summary": "Holmes and Watson examine a stick left behind by their visitor, and Watson makes a series of deductions about its owner, a country doctor, which Holmes partly confirms and corrects. Holmes then deduces that the stick's owner is a young former house-surgeon from Charing Cross Hospital and that the dog who carried it is a curly-haired spaniel. When Dr. James Mortimer returns for the stick, Holmes teases him about his recent marriage, and after some flattering talk about Holmes's skull and reputation, Mortimer says he has come about a serious and extraordinary problem. Holmes asks him to state it plainly."
     },
     {
       "index": 2,
       "label": "Chapter 2",
-      "title": "The Curse of the Baskervilles"
+      "title": "The Curse of the Baskervilles",
+      "summary": "Dr. James Mortimer produces a manuscript dated 1742, which Holmes dates from its handwriting before Mortimer reads it aloud. The document recounts how the wicked Hugo Baskerville pursued an abducted maiden across the moor with a monstrous hound, and how the hound killed him. Mortimer then presents a newspaper account of the recent death of Sir Charles Baskerville, and he reveals privately that he found giant hound footprints near the body."
     },
     {
       "index": 3,
       "label": "Chapter 3",
-      "title": "The Problem"
+      "title": "The Problem",
+      "summary": "Dr. Mortimer describes to Holmes the marks and circumstances of Sir Charles's death, including the yew alley, the padlocked moor-gate, and the cigar ash showing that Sir Charles waited there. He reports sightings of a luminous hound-like creature on the moor and admits he does not know what to believe. Holmes agrees to advise him after twenty-four hours, asks him to return the next morning with Sir Henry, and sends Watson away for the day. That evening Holmes, who has studied the Ordnance map in his armchair, argues that the man was running in terror and had been waiting at the moor-gate for someone, and he asks Watson to fetch his violin."
     },
     {
       "index": 4,
       "label": "Chapter 4",
-      "title": "Sir Henry Baskerville"
+      "title": "Sir Henry Baskerville",
+      "summary": "Sir Henry Baskerville and Dr. Mortimer visit Holmes at Baker Street, where Sir Henry shows them a threatening letter, made from cut-out newspaper words, warning him to keep away from the moor. Holmes deduces from the words that they came from that day's Times and that the letter was written in a hotel, while Sir Henry mentions a lost boot. After agreeing to lunch together later, the visitors leave, and Holmes and Watson follow them into Regent Street until a bearded man in a cab draws away from them. Holmes then sends a boy from a messenger office to search the waste-paper of nearby hotels for the newspaper page."
     },
     {
       "index": 5,
       "label": "Chapter 5",
-      "title": "Three Broken Threads"
+      "title": "Three Broken Threads",
+      "summary": "Holmes and Watson, after an afternoon at the galleries, learn from the hotel clerk and register that the men watching Baskerville are not staying at his hotel, and they meet Sir Henry, who is furious that a missing boot has turned up. The stolen brown boot is later found under a cabinet in Sir Henry's hotel room, which deepens the mystery. Holmes then arranges for telegrams to check on Barrymore and the hotel records, and Holmes asks Dr. Mortimer about the inheritance, which leads Holmes to recommend that Watson accompany Sir Henry to Devonshire. The chapter closes with a cabman's account of the spy, who had claimed to be Sherlock Holmes, leaving Holmes uneasy about sending Watson away."
     },
     {
       "index": 6,
       "label": "Chapter 6",
-      "title": "Baskerville Hall"
+      "title": "Baskerville Hall",
+      "summary": "Sir Henry, Dr. Mortimer, and Watson set out for Devonshire, with Holmes giving Watson instructions to report every fact and leave the theorizing to him. During the journey Sir Henry eagerly admires the Devon scenery and his first sight of the moor, while Dr. Mortimer mentions a convict named Selden who has escaped from Princetown. The party reaches Baskerville Hall at dusk, where Barrymore and his wife greet them, and Barrymore hints that the couple may wish to leave the household. That night, Watson hears the muffled sobbing of a woman somewhere in the house."
     },
     {
       "index": 7,
       "label": "Chapter 7",
-      "title": "The Stapletons of Merripit House"
+      "title": "The Stapletons of Merripit House",
+      "summary": "After a restful night the two men find Baskerville Hall cheerful in the morning sunlight, and Watson presses Sir Henry about the sobbing he heard, though Barrymore denies that his wife could have made it. Watson then meets Mrs. Barrymore, whose red eyes make him doubt the butler's word, and he walks to the village to check the telegram, where the postmaster's account leaves the matter unresolved. On the way back he meets Stapleton, a naturalist who shows him the Grimpen Mire and then leads him to Merripit House, where his sister Beryl gives Watson an urgent warning to take Sir Henry back to London. Watson leaves determined to pass the warning on, but Beryl later admits little more than that the family has always been in danger."
     },
     {
       "index": 8,
       "label": "Chapter 8",
-      "title": "First Report of Dr. Watson"
+      "title": "First Report of Dr. Watson",
+      "summary": "Watson opens this section by explaining that he will transcribe his letters to Holmes, and in the first letter, dated October 13th, he describes the moor, the escaped convict, and the Stapletons, including Sir Henry's growing interest in Miss Stapleton. He recounts the visit to the legendary site of Hugo's death, the lunch at Merripit House, and a walk along the yew alley, which leads him to wonder whether a human agent was involved in Sir Charles's death. He then reports on Frankland, the local litigant, and on the test telegram, which Barrymore admitted receiving through his wife. Finally, Watson describes seeing Barrymore with a candle at a window in an empty room at two in the morning, and he notes that he and Sir Henry have made a plan that he will explain in his next report."
     },
     {
       "index": 9,
       "label": "Chapter 9",
-      "title": "The Light upon the Moor [Second Report of Dr. Watson]"
+      "title": "The Light upon the Moor [Second Report of Dr. Watson]",
+      "summary": "Watson reports that after Barrymore's midnight window vigil, Sir Henry and Watson catch the butler signalling with a candle, and Mrs. Barrymore reveals that the signal is for her escaped convict brother, Selden, hiding on the moor. Earlier, Watson watches Sir Henry's meeting with Miss Stapleton on the moor, where her brother interrupts angrily, and the matter is later smoothed over with a promise to wait three months. The chapter closes with Sir Henry and Watson chasing the convict unsuccessfully across the moor, hearing a hound's cry, and glimpsing a tall figure on a tor before it vanishes."
     },
     {
       "index": 10,
       "label": "Chapter 10",
-      "title": "Extract from the Diary of Dr. Watson"
+      "title": "Extract from the Diary of Dr. Watson",
+      "summary": "Dr. Watson, having stopped quoting his reports to Holmes, records in his diary how Barrymore confessed that Sir Charles had been meeting a woman with the initials L. L. at the gate, and how Barrymore and his wife had concealed Selden's whereabouts. Watson then reports a dreary day on the moor, where he saw no sign of the stranger he had glimpsed before, and learned from Dr. Mortimer of Laura Lyons, a woman with those initials who lives in Coombe Tracey. Later that evening Barrymore told Watson of another man hiding on the moor, whose presence Barrymore found sinister, and Watson resolved to act the next day."
     },
     {
       "index": 11,
       "label": "Chapter 11",
-      "title": "The Man on the Tor"
+      "title": "The Man on the Tor",
+      "summary": "Watson drives to Coombe Tracey alone and presses Mrs. Laura Lyons about her letter to Sir Charles, and she admits writing it but insists she never kept the appointment. Afterwards, Frankland boasts of his lawsuits and claims to watch a boy carrying food up the hill, and Watson follows the boy's path to a stone hut. Inside the empty hut he finds the stranger's supplies and a note reading that Dr. Watson has gone to Coombe Tracey, and he waits in the dark until a familiar voice speaks from the doorway."
     },
     {
       "index": 12,
       "label": "Chapter 12",
-      "title": "Death on the Moor"
+      "title": "Death on the Moor",
+      "summary": "Watson, sitting in the dark with his cigarette, hears Holmes's voice and learns that his friend has been on the moor all along, deliberately hiding his presence to protect the investigation. Holmes then reveals that Stapleton's \"sister\" is really his wife and that Laura Lyons was misled about his marital status, and he explains how he identified the man as a former schoolmaster. The two men hear a terrible scream and rush across the moor, only to find Sir Henry's body, but the dead man turns out to be the escaped convict Selden, wearing Sir Henry's clothes. Stapleton appears, claims to have heard only a cry, and Holmes and Watson return to Baskerville Hall, agreeing to keep the hound a secret from Sir Henry."
     },
     {
       "index": 13,
       "label": "Chapter 13",
-      "title": "Fixing the Nets"
+      "title": "Fixing the Nets",
+      "summary": "Sherlock Holmes arrives at Baskerville Hall, where he and Watson tell Sir Henry what they have learned, and Holmes admires a portrait that he later shows resembles Stapleton. The next morning Holmes arranges for Sir Henry to walk home across the moor alone while Holmes and Watson leave for London, a plan meant to make the Stapletons believe they are gone. Holmes then sends for Lestrade and questions Mrs. Laura Lyons, who, shown proof that Stapleton is married, admits that he had promised to marry her and that he dictated her letter to Sir Charles. The section ends with Holmes and Watson meeting Lestrade at the station and planning to take him to Dartmoor."
     },
     {
       "index": 14,
       "label": "Chapter 14",
-      "title": "The Hound of the Baskervilles"
+      "title": "The Hound of the Baskervilles",
+      "summary": "Holmes and Watson walk to Merripit House with Lestrade, then hide among rocks as fog creeps over the moor. Watson looks through the dining-room window and sees Stapleton and Sir Henry, then watches Stapleton slip into an outhouse for a minute. As the fog closes in, a huge phosphorescent hound leaps out and attacks Sir Henry, and Holmes and Watson shoot it dead. They search the house, find Mrs. Stapleton tied up in a room full of butterfly cases, and learn that Stapleton has fled toward a tin-mine island in the Grimpen Mire. The next morning, Holmes finds Sir Henry's missing boot in the bog, and the party sees a skeleton and chain in the island's ruined miners' cottages before Holmes gives his verdict on Stapleton."
     },
     {
       "index": 15,
       "label": "Chapter 15",
-      "title": "A Retrospection"
+      "title": "A Retrospection",
+      "summary": "Holmes and Watson sit by the fire in Baker Street one foggy November night, and Holmes agrees at last to recount the Baskerville case from memory. He explains how Stapleton, born Baskerville, plotted to inherit the estate by using a savage hound to frighten Sir Charles to death, and how Stapleton's wife, Beryl, refused to help him lure the old man. He then describes Stapleton's trip to London to track Sir Henry, the stolen boot, and the way Holmes secretly remained in Devonshire while pretending to be in London. The section closes with Holmes setting aside the case to plan an evening at the opera."
     }
   ],
   "entities": [
