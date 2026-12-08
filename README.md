@@ -59,8 +59,9 @@ Relationships:
 A single-file Relate store, `data/buddy.rl`, checked into the repo.
 
 - It's a local app with no server, which is what an embedded database is for.
-- One file is easy to commit and easy for anyone to open:
-  `relate --database data/buddy.rl --read-only "MATCH (b:Book) RETURN b.title, b.sections"`
+- One file is easy to commit and easy for anyone to open. After `pip install -r requirements.txt`:
+  `python -c "import relate; c = relate.connect('data/buddy.rl', read_only=True).cursor(); c.execute('MATCH (b:Book) RETURN b.title, b.sections'); print(c.fetchall())"`
+  (or `relate --database data/buddy.rl --read-only "..."` if you have the Relate command-line tool installed)
 - The reviewed facts live in `data/books/<book>/facts.json`. `python -m buddy load` rebuilds the store from them.
 - Relate has a single writer and locks the file while a connection is open. Opening takes a few milliseconds, so the web app, the CLI and the MCP server each open a connection per operation and close it right away (retrying if the file is busy). That way all three can share the same store.
 
