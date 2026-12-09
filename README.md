@@ -6,7 +6,7 @@ Looking up a character halfway through a mystery usually spoils the ending. This
 
 Built for the Relate by Neo4j hackathon (Dec 2026).
 
-Demo video: TODO
+Demo video (1:29): [docs/demo.mp4](docs/demo.mp4)
 
 ## Example
 
