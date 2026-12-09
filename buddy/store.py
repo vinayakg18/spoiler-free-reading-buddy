@@ -150,7 +150,7 @@ class Store:
         new = self.q("MATCH (a:Entity {book: $b})-[r]->(o:Entity) WHERE r.revealed_in = $ch "
                      "RETURN a.name AS from, type(r) AS rel, o.name AS to, r.summary AS summary, r.quote AS quote", trace, b=book, ch=ch)
         gone = self.q("MATCH (a:Entity {book: $b})-[r]->(o:Entity) WHERE r.retracted_in = $ch "
-                      "RETURN a.name AS from, type(r) AS rel, o.name AS to, r.summary AS summary, r.retraction AS why", trace, b=book, ch=ch)
+                      "RETURN a.name AS from, type(r) AS rel, o.name AS to, r.summary AS summary, r.retraction AS why, r.revealed_in AS revealed_in, r.retracted_in AS retracted_in", trace, b=book, ch=ch)
         met = self.q("MATCH (e:Entity {book: $b, first_seen: $ch}) RETURN e.name AS name ORDER BY name", b=book, ch=ch)
         story = self.q("MATCH (s:Section {book: $b, index: $ch}) RETURN s.summary AS summary", trace, b=book, ch=ch)
         return {"story": story[0]["summary"] if story else None, "new": new, "disproved": gone, "met": [m["name"] for m in met]}
